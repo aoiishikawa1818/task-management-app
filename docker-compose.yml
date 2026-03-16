@@ -8,7 +8,9 @@ services:
       - "3000:3000"
 
   back:
-    build: ./backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
     container_name: task-app-back
     ports:
       - "8000:8000"
