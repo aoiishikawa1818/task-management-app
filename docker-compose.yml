@@ -1,14 +1,16 @@
 services:
   front:
-    build: ./front
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
     container_name: task-app-front
     ports:
       - "3000:3000"
-    depends_on:
-      - back
 
   back:
-    build: ./back
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
     container_name: task-app-back
     ports:
       - "8000:8000"
