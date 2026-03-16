@@ -1,0 +1,32 @@
+services:
+  front:
+    build: ./front
+    container_name: task-app-front
+    ports:
+      - "3000:3000"
+    depends_on:
+      - back
+
+  back:
+    build: ./back
+    container_name: task-app-back
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16
+    container_name: task-app-db
+    restart: always
+    environment:
+      POSTGRES_DB: task_app
+      POSTGRES_USER: app_user
+      POSTGRES_PASSWORD: app_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
