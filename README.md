@@ -7,18 +7,22 @@
 ```bash
 git clone https://github.com/ms-engineer-bc26-02/work-room-a.git
 cd work-room-a
+```
 
 ### 2. Docker Desktopを起動する
 Docker Desktopを起動し、Dockerが動作していることを確認する。
 ```bash
 docker info
+```
 
 ### 3. コンテナを起動する
 ```bash
 docker compose up --build
+```
 バックグラウンドで起動する場合：
 ```bash
 docker compose up --build -d
+```
 
 ### 4. ブラウザで確認する
 Frontend: http://localhost:3000
@@ -28,6 +32,7 @@ Swagger UI: http://localhost:8000/docs
 ### 5. コンテナの状態を確認する
 ```bash
 docker ps
+```
 以下のコンテナが Up になっていればOK：
 task-app-front
 task-app-back
@@ -36,21 +41,25 @@ task-app-db
 ### 6. 停止する
 ```bash
 docker compose down
+```
 DBデータも削除する場合：
 ```bash
 docker compose down -v
+```
 
 ### 7. ログを確認する（必要に応じて）
 Backend：
 ```bash
 docker logs task-app-back
+```
 Frontend：
 ```bash
 docker logs task-app-front
+```
 Database：
 ```bash
 docker logs task-app-db
-
+```
 
 ## 要件定義
 
