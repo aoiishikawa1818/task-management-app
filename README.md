@@ -40,7 +40,7 @@ task-app-db
 
 ### 6. 停止する
 ```bash
-docker compose down
+docker compose stop
 ```
 DBデータも削除する場合：
 ```bash
@@ -59,6 +59,11 @@ docker logs task-app-front
 Database：
 ```bash
 docker logs task-app-db
+```
+
+### 8.Dockerを再起動する
+```bash
+docker compose start
 ```
 
 ## 要件定義
@@ -238,8 +243,8 @@ docker logs task-app-db
 
 ### 8-2. 認可機能
 
-・一般ユーザーは自分が作成したタスクのみ閲覧・編集・削除できる
-・一般ユーザーは他人のタスクを閲覧・編集・削除できない
+・一般ユーザーは自分が作成したタスクのみ編集・削除できる
+・一般ユーザーは他人のタスクを閲覧できるが、編集・削除できない
 ・管理者は全タスクを確認できる
 ・API直叩きでも認可チェックが行われる
 
@@ -392,7 +397,7 @@ docker logs task-app-db
 ・タスクを作成できる
 ・タスクを編集できる
 ・タスクを削除できる
-・一般ユーザーが他人のタスクを閲覧 / 編集 / 削除できない。
+・一般ユーザーが他人のタスクを編集 / 削除できない。
 ・管理者が全タスクを確認できる。閲覧のみ可能。
 ・Dockerで起動できる
 ・README と最低限の設計メモがある
