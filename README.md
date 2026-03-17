@@ -48,6 +48,8 @@
 ・TypeScript
 ・Next.js 
 
+
+
 ### バックエンド
 
 ・Python + FastAPI
