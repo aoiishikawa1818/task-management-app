@@ -1,8 +1,74 @@
 # work-room-a
 
-# 要件定義
+## 起動手順
 
-# 認証付きチームタスク管理アプリ 要件定義
+### 1. リポジトリをクローンする
+
+```bash
+git clone https://github.com/ms-engineer-bc26-02/work-room-a.git
+cd work-room-a
+```
+
+### 2. Docker Desktopを起動する
+Docker Desktopを起動し、Dockerが動作していることを確認する。
+```bash
+docker info
+```
+
+### 3. コンテナを起動する
+```bash
+docker compose up --build
+```
+バックグラウンドで起動する場合：
+```bash
+docker compose up --build -d
+```
+
+### 4. ブラウザで確認する
+Frontend: http://localhost:3000
+Backend: http://localhost:8000
+Swagger UI: http://localhost:8000/docs
+
+### 5. コンテナの状態を確認する
+```bash
+docker ps
+```
+以下のコンテナが Up になっていればOK：
+task-app-front
+task-app-back
+task-app-db
+
+### 6. 停止する
+```bash
+docker compose stop
+```
+DBデータも削除する場合：
+```bash
+docker compose down -v
+```
+
+### 7. ログを確認する（必要に応じて）
+Backend：
+```bash
+docker logs task-app-back
+```
+Frontend：
+```bash
+docker logs task-app-front
+```
+Database：
+```bash
+docker logs task-app-db
+```
+
+### 8.Dockerを再起動する
+```bash
+docker compose start
+```
+
+## 要件定義
+
+## 認証付きチームタスク管理アプリ
 
 ## 1. システム概要
 
@@ -46,7 +112,9 @@
 ### フロントエンド
 
 ・TypeScript
-・Next.js 
+・Next.js
+
+
 
 ### バックエンド
 
@@ -55,6 +123,10 @@
 ### データベース
 
 ・PostgreSQL
+
+### ORM
+
+・SQLModel
 
 ### 開発環境
 
@@ -174,7 +246,7 @@
 ### 8-2. 認可機能
 
 ・一般ユーザーは自分が作成したタスクのみ編集・削除できる
-・一般ユーザーは他人のタスクを編集・削除できない
+・一般ユーザーは他人のタスクを閲覧できるが、編集・削除できない
 ・管理者は全タスクを確認できる
 ・API直叩きでも認可チェックが行われる
 
@@ -234,8 +306,8 @@
 
 ・GET /tasks
 ・POST /tasks
-・PUT /tasks/:id
-・DELETE /tasks/:id
+・PUT /tasks/{id}
+・DELETE /tasks/{id}
 
 ---
 
@@ -243,7 +315,7 @@
 
 ・タイトルは必須
 ・タイトルが空文字の場合は保存できない
-・ステータスは todo / doing / done のいずれかのみ許可する
+・ステータスは todo / doing / done のいずれかのみ
 ・不正な入力時はエラーを返す
 
 ---
@@ -252,20 +324,22 @@
 
 ### 12-1. フロントエンド
 
-・TypeScript を利用する
+・TypeScript 
 ・Next.js 
 ・バックエンドAPIと通信してログイン、一覧表示、CRUDを実現する
 ・認証状態に応じて画面制御を行う
 
 ### 12-2. バックエンド
 
-・Python + FastAPI を利用する
+・Python
+・FastAPI
 ・認証API、タスクCRUD API、認可処理を実装する
 ・入力バリデーションとエラーハンドリングを行う
 
 ### 12-3. データベース
 
 ・PostgreSQL を利用する
+・ORMはSQLModelを使用する
 ・users テーブルと tasks テーブルを作成する
 ・初期ユーザーと必要に応じて初期タスクを seed データとして投入する
 
@@ -325,7 +399,7 @@
 ・タスクを作成できる
 ・タスクを編集できる
 ・タスクを削除できる
-・一般ユーザーが他人のタスクを編集 / 削除できない。閲覧のみ可能。
+・一般ユーザーが他人のタスクを編集 / 削除できない。
 ・管理者が全タスクを確認できる。閲覧のみ可能。
 ・Dockerで起動できる
 ・README と最低限の設計メモがある
@@ -355,11 +429,3 @@
 
 ・レスポンシブ対応（スマホ表示設定）
 ・UI改善
-
-## 17. 起動手順
-
-1. リポジトリをクローンする
-2. Docker を起動する
-3. front / back / db コンテナを立ち上げる
-
-※ 詳細なコマンドや設定値は今後追記予定

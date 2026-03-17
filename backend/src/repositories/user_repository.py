@@ -1,60 +1,39 @@
-from src.config.db import get_db_connection
+from sqlmodel import select
+
+from src.config.db import get_db_session
+from src.models.user import User
 
 
 def find_user_by_email(email: str):
-    conn = get_db_connection()
-    cur = conn.cursor()
+    with get_db_session() as session:
+        statement = select(User).where(User.email == email)
+        user = session.exec(statement).first()
 
-    cur.execute(
-        """
-        SELECT id, name, email, password_hash, role
-        FROM users
-        WHERE email = %s
-        """,
-        (email,),
-    )
-    row = cur.fetchone()
-
-    cur.close()
-    conn.close()
-
-    if row is None:
+    if user is None:
         return None
 
     return {
-        "id": row[0],
-        "name": row[1],
-        "email": row[2],
-        "password_hash": row[3],
-        "role": row[4],
+        "id": user.id,
+        "name": user.name,
+        "email": user.email,
+        "password_hash": user.password_hash,
+        "role": user.role,
     }
 
 
 
 def find_user_by_id(user_id: int):
-    conn = get_db_connection()
-    cur = conn.cursor()
+    with get_db_session() as session:
+        statement = select(User).where(User.id == user_id)
+        user = session.exec(statement).first()
 
-    cur.execute(
-        """
-        SELECT id, name, email, password_hash, role
-        FROM users
-        WHERE id = %s
-        """,
-        (user_id,),
-    )
-    row = cur.fetchone()
-
-    cur.close()
-    conn.close()
-
-    if row is None:
+    if user is None:
         return None
 
     return {
-        "id": row[0],
-        "name": row[1],
-        "email": row[2],
-        "password_hash": row[3],
-        "role": row[4],
+        "id": user.id,
+        "name": user.name,
+        "email": user.email,
+        "password_hash": user.password_hash,
+        "role": user.role,
     }
