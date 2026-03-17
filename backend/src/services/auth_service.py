@@ -13,21 +13,16 @@ def verify_password(password: str, password_hash: str) -> bool:
 
 
 
-def login_user(email: str, password: str):
+def login_user(email: str, password: str) -> dict | None:
     user = find_user_by_email(email)
 
     if user is None:
-        return {"error": "user not found"}
+        return None
 
     if not verify_password(password, user["password_hash"]):
-        return {"error": "invalid password"}
+        return None
 
     return user
-
-
-
-def logout_user():
-    return {"message": "logged out"}
 
 
 
