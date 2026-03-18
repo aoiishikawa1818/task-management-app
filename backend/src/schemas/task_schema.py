@@ -3,12 +3,16 @@ from enum import Enum
 from pydantic import BaseModel, Field
 
 
-class TaskItemResponse(BaseModel):
+class TaskBaseResponse(BaseModel):
     id: int
     title: str
     description: str | None = None
     status: str
     user_id: int
+
+
+class TaskItemResponse(TaskBaseResponse):
+    pass
 
 
 class TaskListResponse(BaseModel):
@@ -28,9 +32,5 @@ class CreateTaskRequest(BaseModel):
     status: TaskStatusRequest
 
 
-class CreateTaskResponse(BaseModel):
-    id: int
-    title: str
-    description: str | None = None
-    status: str
-    user_id: int
+class CreateTaskResponse(TaskBaseResponse):
+    pass

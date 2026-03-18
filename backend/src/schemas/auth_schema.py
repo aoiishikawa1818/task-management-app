@@ -6,18 +6,19 @@ class LoginRequest(BaseModel):
     password: str
 
 
-class LoginResponse(BaseModel):
+class AuthUserResponse(BaseModel):
     id: int
     name: str
     email: EmailStr
     role: str
 
 
-class MeResponse(BaseModel):
-    id: int
-    name: str
-    email: EmailStr
-    role: str
+class LoginResponse(AuthUserResponse):
+    pass
+
+
+class MeResponse(AuthUserResponse):
+    pass
 
 
 class LogoutResponse(BaseModel):
