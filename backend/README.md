@@ -20,8 +20,15 @@ docker exec -i task-app-db psql -U app_user -d task_app < backend/sql/seed.sql
 
 ### 4. データ確認
 
+① DB に接続する
+
 ```bash
 docker exec -it task-app-db psql -U app_user -d task_app
+```
+
+② 接続後、以下の SQL を実行する
+
+```SQL
 SELECT * FROM users;
 SELECT * FROM tasks;
 ```
