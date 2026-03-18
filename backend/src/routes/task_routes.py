@@ -1,5 +1,6 @@
 from fastapi import APIRouter, HTTPException, Request
-from src.controllers.task_controller import get_tasks_controller
+from src.controllers.task_controller import create_task_controller, get_tasks_controller
+from src.schemas.task_schema import CreateTaskRequest
 
 router = APIRouter()
 
@@ -18,3 +19,9 @@ def require_login(http_request: Request) -> int:
 def get_tasks(http_request: Request):
     require_login(http_request)
     return get_tasks_controller(http_request.state.user_id)
+
+
+@router.post("/tasks")
+def create_task(http_request: Request, request: CreateTaskRequest):
+    require_login(http_request)
+    return create_task_controller(http_request.state.user_id, request)
