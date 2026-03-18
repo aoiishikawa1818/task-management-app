@@ -1,12 +1,16 @@
 from pydantic import BaseModel, Field
 
 
-class TaskItemResponse(BaseModel):
+class TaskBaseResponse(BaseModel):
     id: int
     title: str
     description: str | None = None
     status: str
     user_id: int
+
+
+class TaskItemResponse(TaskBaseResponse):
+    pass
 
 
 class TaskListResponse(BaseModel):
@@ -19,9 +23,5 @@ class CreateTaskRequest(BaseModel):
     status: str = Field(min_length=1)
 
 
-class CreateTaskResponse(BaseModel):
-    id: int
-    title: str
-    description: str | None = None
-    status: str
-    user_id: int
+class CreateTaskResponse(TaskBaseResponse):
+    pass
