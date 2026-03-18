@@ -20,18 +20,20 @@ export default function NewTaskPage() {
         {/* メインフォーム */}
         <form className="space-y-6 bg-gray-800 p-8 rounded-lg shadow-xl border border-gray-700">
           
-          {/* タイトル入力 */}
+          {/* タイトル入力欄 */}
           <div>
-            <label htmlFor="title" className="block text-sm font-medium mb-2">
-              タイトル
-            </label>
-            <input
-              type="text"
-              id="title"
-              className="w-full bg-gray-700 border border-gray-600 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
-              placeholder="タスクの名称を入力"
-            />
-          </div>
+          <label htmlFor="title" className="block text-sm font-medium mb-2">
+          タイトル <span className="text-red-500 text-xs">（必須）</span>
+          </label>
+          <input
+          type="text"
+          id="title"
+          name="title"
+          className="w-full bg-gray-700 border border-gray-600 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 transition text-white"
+          placeholder="例：タスク一覧画面のバグ修正"
+          required
+        />
+       </div>
 
           {/* ステータス選択 */}
           <div>
