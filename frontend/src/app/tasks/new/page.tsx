@@ -88,6 +88,21 @@ export default function NewTaskPage() {
             タイトルは必須項目です。
           </div> */}
 
+          {/* : エラー表示枠 */}
+          <div className="min-h-[2.5rem] mt-4">
+          {/* 将来的に [error] などの状態がある場合に表示する想定。
+            現時点では「空の状態でも高さを確保（min-h）」して、
+            表示された瞬間にボタンが下にズレるのを防ぎます。
+           */}
+          {/* テスト表示用（確認後は非表示にするか条件分岐にする） */}
+          <div className="hidden bg-red-900/30 border border-red-500/50 text-red-400 px-4 py-2 rounded text-sm items-center transition-opacity duration-300">
+          <svg className="w-4 h-4 mr-2 inline" fill="currentColor" viewBox="0 0 20 20">
+          <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+          </svg>
+          <span>入力内容を確認してください。</span>
+        </div>
+       </div>
+
           {/* 保存ボタン */}
           <div className="mt-10 pt-4 border-t border-gray-700">
             <button
