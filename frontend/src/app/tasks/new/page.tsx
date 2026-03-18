@@ -1,0 +1,82 @@
+'use client';
+
+import Link from 'next/link';
+
+export default function NewTaskPage() {
+  return (
+    <div className="min-h-screen bg-gray-900 text-gray-100 p-6">
+      <div className="max-w-2xl mx-auto">
+        {/* ヘッダー・戻る導線 */}
+        <header className="mb-8">
+          <Link 
+            href="/tasks" 
+            className="text-sm text-blue-400 hover:text-blue-300 transition-colors"
+          >
+            ← タスク一覧へ戻る
+          </Link>
+          <h1 className="text-2xl font-bold mt-4">新規タスク作成</h1>
+        </header>
+
+        {/* メインフォーム */}
+        <form className="space-y-6 bg-gray-800 p-8 rounded-lg shadow-xl border border-gray-700">
+          
+          {/* タイトル入力 */}
+          <div>
+            <label htmlFor="title" className="block text-sm font-medium mb-2">
+              タイトル
+            </label>
+            <input
+              type="text"
+              id="title"
+              className="w-full bg-gray-700 border border-gray-600 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+              placeholder="タスクの名称を入力"
+            />
+          </div>
+
+          {/* ステータス選択 */}
+          <div>
+            <label htmlFor="status" className="block text-sm font-medium mb-2">
+              ステータス
+            </label>
+            <select
+              id="status"
+              className="w-full bg-gray-700 border border-gray-600 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 transition appearance-none"
+            >
+              <option value="todo">未着手</option>
+              <option value="in_progress">進行中</option>
+              <option value="done">完了</option>
+            </select>
+          </div>
+
+          {/* 説明入力 */}
+          <div>
+            <label htmlFor="description" className="block text-sm font-medium mb-2">
+              説明
+            </label>
+            <textarea
+              id="description"
+              rows={4}
+              className="w-full bg-gray-700 border border-gray-600 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+              placeholder="タスクの詳細を入力"
+            />
+          </div>
+
+          {/* エラー表示枠（初期は非表示） */}
+          {/* <div className="bg-red-900/20 border border-red-500 text-red-400 p-3 rounded-md text-sm">
+            タイトルは必須項目です。
+          </div> */}
+
+          {/* 保存ボタン */}
+          <div className="pt-4">
+            <button
+              type="submit"
+              className="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2 px-4 rounded-md transition duration-200 shadow-lg"
+            >
+              タスクを保存する
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
