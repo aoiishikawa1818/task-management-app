@@ -80,14 +80,14 @@ export default function NewTaskPage() {
           </div> */}
 
           {/* 保存ボタン */}
-          <div className="pt-4">
+          <div className="mt-10 pt-4 border-t border-gray-700">
             <button
               type="submit"
-              className="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2 px-4 rounded-md transition duration-200 shadow-lg"
-            >
+              className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-6 rounded-md transition duration-200 shadow-lg active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 focus:ring-offset-gray-800"
+             >
               タスクを保存する
             </button>
-          </div>
+           </div>
         </form>
       </div>
     </div>
