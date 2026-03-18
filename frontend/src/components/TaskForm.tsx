@@ -10,22 +10,39 @@ interface TaskFormProps {
 
 export const TaskForm = ({ initialData, onSubmit, onCancel }: TaskFormProps) => {
   return (
-    <form className="p-4 border rounded-lg bg-white dark:bg-gray-800 shadow-sm space-y-4">
-      {/* Title 入力欄 */}
+    <form 
+    className="p-4 border rounded-lg bg-white dark:bg-gray-800 shadow-sm space-y-4"
+    onSubmit={(e) => {
+        e.preventDefault(); // 画面リロードを防ぐ
+        const formData = new FormData(e.currentTarget);
+        // フォームの内容をオブジェクトにまとめる
+        const data = {
+          title: formData.get('title') as string,
+          content: formData.get('content') as string,
+          status: formData.get('status') as 'TODO' | 'DOING' | 'DONE',
+        };
+        onSubmit(data); // 親コンポーネントにデータを渡す
+      }}
+        >
+
+      {/* Title 入力欄: name ="title"を追加　*/}
       <div>
         <label className="block text-sm font-medium mb-1">タイトル</label>
         <input
+          name="title"
           type="text"
           placeholder="タスクのタイトルを入力"
           defaultValue={initialData?.title}
           className="w-full p-2 border rounded dark:bg-gray-700 dark:border-gray-600"
+          required
         />
       </div>
 
-      {/* Description 入力欄 */}
+      {/* Description 入力欄: name="content" を追加 */}
       <div>
         <label className="block text-sm font-medium mb-1">説明</label>
         <textarea
+          name="content"
           placeholder="タスクの詳細（任意）"
           defaultValue={initialData?.content}
           className="w-full p-2 border rounded dark:bg-gray-700 dark:border-gray-600"
@@ -33,10 +50,11 @@ export const TaskForm = ({ initialData, onSubmit, onCancel }: TaskFormProps) => 
         />
       </div>
 
-      {/* Status 選択欄 */}
+      {/* Status 選択欄: name="status" を追加 */}
       <div>
         <label className="block text-sm font-medium mb-1">ステータス</label>
         <select
+          name="status"
           defaultValue={initialData?.status || 'TODO'}
           className="w-full p-2 border rounded dark:bg-gray-700 dark:border-gray-600"
         >
@@ -46,7 +64,7 @@ export const TaskForm = ({ initialData, onSubmit, onCancel }: TaskFormProps) => 
         </select>
       </div>
 
-      {/* 保存 / キャンセル導線 */}
+      {/*ボタン類 保存 / キャンセル導線  */}
       <div className="flex justify-end space-x-2 pt-2">
         <button
           type="button"
