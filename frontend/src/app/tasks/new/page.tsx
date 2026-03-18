@@ -51,17 +51,18 @@ export default function NewTaskPage() {
           </div>
 
           {/* 説明入力 */}
-          <div>
+          <div className="mt-6">
             <label htmlFor="description" className="block text-sm font-medium mb-2">
-              説明
+               説明
             </label>
             <textarea
               id="description"
-              rows={4}
-              className="w-full bg-gray-700 border border-gray-600 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
-              placeholder="タスクの詳細を入力"
-            />
-          </div>
+              name="description"
+              rows={5} // 複数行入力を想定した高さ
+              className="w-full bg-gray-700 border border-gray-600 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 transition text-white placeholder-gray-400"
+              placeholder="タスクの具体的な内容や、完了条件などを記入してください"
+             />
+           </div>
 
           {/* エラー表示枠（初期は非表示） */}
           {/* <div className="bg-red-900/20 border border-red-500 text-red-400 p-3 rounded-md text-sm">
