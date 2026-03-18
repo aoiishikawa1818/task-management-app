@@ -27,7 +27,7 @@
 
 ## 現時点で見せられる状態
 
-現時点では、以下を確認できる状態を目標としています。
+現時点では、以下を確認できる状態です。
 
 - ログイン画面の土台
 - タスク一覧画面の土台
@@ -109,12 +109,12 @@ Database：
 docker logs task-app-db
 ```
 
-### 8.Dockerを再起動する
+### 8. Dockerを再起動する
 ```bash
 docker compose start
 ```
 
-### 確認用URL
+## 確認用URL
 
 ログイン画面: http://localhost:3000/login
 
@@ -124,7 +124,7 @@ docker compose start
 
 Swagger UI: http://localhost:8000/docs
 
-### 画面確認ポイント
+## 画面確認ポイント
 #### /login
 ・メールアドレス入力欄があること
 ・パスワード入力欄があること
