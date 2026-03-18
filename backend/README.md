@@ -4,15 +4,23 @@
 
 ```bash
 cp .env.example .env
+```
 
 ### 2. Docker コンテナを起動する
+
+```bash
 docker compose up -d --build
+```
 
+### 3. seed を投入する
 
-### 3. seed データを投入する
+```bash
 docker exec -i task-app-db psql -U app_user -d task_app < backend/sql/seed.sql
+```
 
 ### 4. データ確認
+
+```bash
 docker exec -it task-app-db psql -U app_user -d task_app
 SELECT * FROM users;
 SELECT * FROM tasks;
