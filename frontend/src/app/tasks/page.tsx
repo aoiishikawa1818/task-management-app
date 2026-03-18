@@ -39,6 +39,12 @@ export default function TaskListPage() {
 
         {/* 一覧表示領域の枠 */}
         <main className="overflow-hidden rounded-xl border border-gray-800 bg-gray-900 shadow-xl">
+          {/* 1-2-4: 見出し行（ここを調整しました） */}
+          <div className="grid grid-cols-12 gap-4 border-b border-gray-800 bg-gray-800/50 p-4 font-bold text-gray-300">
+            <div className="col-span-3">タスク名</div>
+            <div className="col-span-6">説明</div>
+            <div className="col-span-3 text-center">ステータス</div>
+          </div>
           {/* テーブルヘッダー */}
           <div className="grid grid-cols-12 gap-4 border-b border-gray-800 bg-gray-800/50 p-4 font-bold text-gray-300">
             <div className="col-span-6">タスク名</div>
