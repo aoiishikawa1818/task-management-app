@@ -14,6 +14,12 @@ services:
     container_name: task-app-back
     ports:
       - "8000:8000"
+    environment:
+      POSTGRES_DB: task_app
+      POSTGRES_USER: app_user
+      POSTGRES_PASSWORD: app_pass
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
     depends_on:
       - db
 
