@@ -37,7 +37,7 @@ export default function LoginPage() {
             type="submit"
             className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-lg shadow-lg transform active:scale-95 transition-all"
           ></button>
-        // ボタンの上にこれを追加しておくだけでOK
+        {/* // ボタンの上にこれを追加しておくだけでOK */}
 <p className="text-red-500 text-sm">※エラーメッセージがここに表示されます</p>
         <button className="w-full rounded bg-blue-600 py-2 font-bold hover:bg-blue-500 transition-colors">
           ログイン
