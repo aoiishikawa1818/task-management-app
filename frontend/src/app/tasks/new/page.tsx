@@ -7,15 +7,24 @@ export default function NewTaskPage() {
     <div className="min-h-screen bg-gray-900 text-gray-100 p-6">
       <div className="max-w-2xl mx-auto">
         {/* ヘッダー・戻る導線 */}
-        <header className="mb-8">
+         <div className="mb-6">
           <Link 
             href="/tasks" 
-            className="text-sm text-blue-400 hover:text-blue-300 transition-colors"
+            className="inline-flex items-center text-sm font-medium text-blue-400 hover:text-blue-300 hover:underline transition-all"
+           >
+            {/* 戻るアイコン（SVG） */}
+            <svg 
+            className="w-4 h-4 mr-2" 
+            fill="none" 
+            stroke="currentColor" 
+            viewBox="0 0 24 24" 
+            xmlns="http://www.w3.org/2000/svg"
           >
-            ← タスク一覧へ戻る
-          </Link>
-          <h1 className="text-2xl font-bold mt-4">新規タスク作成</h1>
-        </header>
+           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+           </svg>
+           タスク一覧へ戻る
+           </Link>
+           </div>
 
         {/* メインフォーム */}
         <form className="space-y-6 bg-gray-800 p-8 rounded-lg shadow-xl border border-gray-700">
