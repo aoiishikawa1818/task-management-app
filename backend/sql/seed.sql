@@ -3,7 +3,7 @@ VALUES
 (
   'test user',
   'test@example.com',
-  'hashed_password',
+  'password',
   'admin',
   NOW(),
   NOW()
