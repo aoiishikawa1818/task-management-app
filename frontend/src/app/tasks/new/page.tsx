@@ -8,12 +8,16 @@ const API_BASE_URL = 'http://localhost:8000';
 
 export default function NewTaskPage() {
   const router = useRouter();
+
+  // --- ステート管理 ---
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
-  const [status, setStatus] = useState('todo');
+  // 修正案を反映：初期値を 'TODO' に（大文字小文字はAPIの仕様に合わせてください）
+  const [status, setStatus] = useState('todo'); 
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // --- 保存処理 ---
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
@@ -49,8 +53,9 @@ export default function NewTaskPage() {
   return (
     <div className="min-h-screen bg-gray-900 text-gray-100 p-6">
       <div className="max-w-2xl mx-auto">
+        
+        {/* 戻るリンク */}
         <div className="mb-6">
-          {/* --- ここを /tasks に設定しました --- */}
           <Link 
             href="/tasks" 
             className="inline-flex items-center text-sm font-medium text-blue-400 hover:text-blue-300 hover:underline transition-all"
@@ -59,8 +64,10 @@ export default function NewTaskPage() {
           </Link>
         </div>
 
+        {/* メインフォーム：二重構造を解消 */}
         <form onSubmit={handleSubmit} className="space-y-6 bg-gray-800 p-8 rounded-lg shadow-xl border border-gray-700">
           
+          {/* タイトル入力欄 */}
           <div>
             <label htmlFor="title" className="block text-sm font-medium mb-2">
               タイトル <span className="text-red-500 text-xs">（必須）</span>
@@ -76,7 +83,8 @@ export default function NewTaskPage() {
             />
           </div>
 
-          <div className="mt-6">
+          {/* ステータス選択 */}
+          <div>
             <label htmlFor="status" className="block text-sm font-medium mb-2">ステータス</label>
             <div className="relative">
               <select
@@ -89,6 +97,7 @@ export default function NewTaskPage() {
                 <option value="in_progress">進行中 (In Progress)</option>
                 <option value="done">完了 (Done)</option>
               </select>
+              {/* セレクトボックスの矢印アイコン */}
               <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-400">
                 <svg className="fill-current h-4 w-4" viewBox="0 0 20 20">
                   <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
@@ -97,7 +106,8 @@ export default function NewTaskPage() {
             </div>
           </div>
 
-          <div className="mt-6">
+          {/* 説明入力欄 */}
+          <div>
             <label htmlFor="description" className="block text-sm font-medium mb-2">説明</label>
             <textarea
               id="description"
@@ -109,6 +119,7 @@ export default function NewTaskPage() {
             />
           </div>
 
+          {/* エラー表示 */}
           <div className="min-h-[2.5rem] mt-4">
             {error && (
               <div className="bg-red-900/30 border border-red-500/50 text-red-400 px-4 py-2 rounded text-sm flex items-center animate-pulse">
@@ -120,6 +131,7 @@ export default function NewTaskPage() {
             )}
           </div>
 
+          {/* 保存ボタン */}
           <div className="mt-10 pt-4 border-t border-gray-700">
             <button
               type="submit"
