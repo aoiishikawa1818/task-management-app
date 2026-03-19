@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+
 export default function TaskListPage() {
   return (
     <div className="min-h-screen bg-gray-950 p-8 text-white">
@@ -27,14 +29,15 @@ export default function TaskListPage() {
       <div className="mx-auto max-w-4xl">
         {/* 新規作成ボタン */}
         <div className="mb-6 flex justify-end">
-          <button 
-            className="flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 font-bold text-white shadow-lg transition-all hover:bg-blue-500 active:scale-95"
-          >
-            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-            </svg>
-            <span>新規タスク</span>
-          </button>
+         <Link 
+           href="/tasks/new"
+           className="flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 font-bold text-white shadow-lg transition-all hover:bg-blue-500 active:scale-95"
+         >
+           <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+           </svg>
+           <span>新規タスク</span>
+          </Link>
         </div>
 
         {/* 一覧表示領域の枠 */}
