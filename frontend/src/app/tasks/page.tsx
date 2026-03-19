@@ -1,70 +1,152 @@
 'use client';
-import { useRouter } from 'next/navigation';
-import Link from 'next/link';
 
-export default function TaskList() {
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:8000';
+
+type Task = {
+  id: number;
+  title: string;
+  description: string | null;
+  status: 'todo' | 'doing' | 'done';
+  user_id: number;
+  created_at?: string;
+  updated_at?: string;
+};
+
+export default function TasksPage() {
   const router = useRouter();
 
-  const handleLogout = () => {
-    // ログアウトしてログイン画面へ
-    router.push('/login');
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchTasks = async () => {
+      setError(null);
+      setIsLoading(true);
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/tasks`, {
+          method: 'GET',
+          credentials: 'include',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        });
+
+        if (response.status === 401) {
+          router.push('/login');
+          return;
+        }
+
+        if (!response.ok) {
+          const errorData = await response.json().catch(() => null);
+          setError(errorData?.detail || 'タスク一覧の取得に失敗しました');
+          return;
+        }
+
+        const data = await response.json();
+
+        // API の返却形式が配列そのものならそのまま使う
+        // もし { tasks: [...] } の形なら data.tasks に変更する
+        setTasks(Array.isArray(data) ? data : []);
+      } catch {
+        setError('サーバーとの通信に失敗しました');
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    void fetchTasks();
+  }, [router]);
+
+  const handleMoveToNewTask = () => {
+    router.push('/tasks/new');
+  };
+
+  const handleLogout = async () => {
+    try {
+      await fetch(`${API_BASE_URL}/logout`, {
+        method: 'POST',
+        credentials: 'include',
+      });
+    } catch {
+      // 通信失敗でも画面上はログイン画面へ戻す
+    } finally {
+      router.push('/login');
+    }
   };
 
   return (
-    <div className="min-h-screen bg-gray-950 p-8 text-white">
-      {/* ヘッダー：タイトルとログアウト */}
-      <div className="mx-auto mb-8 flex max-w-4xl items-center justify-between">
-        <h1 className="text-3xl font-bold tracking-tight text-white">タスク一覧</h1>
-        
-        <div className="flex flex-col items-end gap-1">
-          {/* ログアウトボタン */}
-          <button 
-            className="flex items-center gap-2 rounded-md border border-gray-700 bg-gray-800 px-3 py-1.5 text-sm font-medium text-gray-300 transition-colors hover:bg-gray-700 hover:text-white active:scale-95"
-            onClick={handleLogout}
-          >
-            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-            </svg>
-            ログアウト
-          </button>
-          {/* ウェブ画面で見せたい文字はここ！ */}
-          <span className="text-[10px] text-gray-400">→ ログイン画面へ</span>
-        </div>
-      </div>
-
+    <main className="min-h-screen bg-zinc-50 p-6">
       <div className="mx-auto max-w-4xl">
-        {/* 新規作成ボタン */}
-        <div className="mb-6 flex justify-end">
-          <Link 
-            href="/tasks/new"
-            className="flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 font-bold text-white shadow-lg transition-all hover:bg-blue-500 active:scale-95"
-          >
-            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-            </svg>
-            <span>新規タスク</span>
-          </Link>
+        <div className="mb-6 flex items-center justify-between">
+          <h1 className="text-3xl font-bold text-zinc-900">タスク一覧</h1>
+
+          <div className="flex gap-3">
+            <button
+              type="button"
+              onClick={handleMoveToNewTask}
+              className="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+            >
+              新規作成
+            </button>
+
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="rounded bg-zinc-700 px-4 py-2 text-white hover:bg-zinc-800"
+            >
+              ログアウト
+            </button>
+          </div>
         </div>
 
-        {/* リスト表示領域 */}
-        <main className="overflow-hidden rounded-xl border border-gray-800 bg-gray-900 shadow-xl">
-           {/* 見出し行 */}
-          <div className="grid grid-cols-12 gap-4 border-b border-gray-800 bg-black/20 p-4 text-xs font-bold uppercase tracking-wider text-gray-500">
-            <div className="col-span-3">タスク名</div>
-            <div className="col-span-6">説明</div>
-            <div className="col-span-3 text-center">ステータス</div>
-          </div>
+        {isLoading && (
+          <p className="rounded bg-white p-4 text-zinc-600 shadow">
+            読み込み中...
+          </p>
+        )}
 
-          {/*  リスト表示エリア（中身） */}
-          <div className="flex min-h-[400px] flex-col items-center justify-center bg-gray-900/30 p-12 text-center rounded-b-xl">
-           {/* タスクがない時だけこれを出す */}
-            <div className="space-y-2">
-              <p className="text-gray-400 font-medium text-lg text-white">タスクがありません</p>
-              <p className="text-sm text-gray-500">右上のボタンから新しいタスクを追加してみましょう！</p>
-            </div>
+        {error && (
+          <div className="mb-4 rounded border border-red-300 bg-red-50 p-4 text-red-700">
+            {error}
           </div>
-        </main>
+        )}
+
+        {!isLoading && !error && tasks.length === 0 && (
+          <p className="rounded bg-white p-4 text-zinc-600 shadow">
+            タスクがありません
+          </p>
+        )}
+
+        {!isLoading && !error && tasks.length > 0 && (
+          <ul className="space-y-4">
+            {tasks.map((task) => (
+              <li
+                key={task.id}
+                className="rounded-lg border border-zinc-200 bg-white p-4 shadow-sm"
+              >
+                <div className="mb-2 flex items-center justify-between">
+                  <h2 className="text-lg font-semibold text-zinc-900">
+                    {task.title}
+                  </h2>
+                  <span className="rounded bg-zinc-100 px-2 py-1 text-sm text-zinc-700">
+                    {task.status}
+                  </span>
+                </div>
+
+                <p className="text-sm text-zinc-600">
+                  {task.description || '説明はありません'}
+                </p>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
-    </div>
+    </main>
   );
 }
