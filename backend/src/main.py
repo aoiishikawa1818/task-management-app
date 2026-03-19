@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 from src.routes.auth_routes import router as auth_router
 from src.routes.health_routes import router as health_router
@@ -8,6 +9,14 @@ from src.models.user import User
 from src.models.task import Task
 
 app = FastAPI(title="Team Task App API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.add_middleware(
     SessionMiddleware,
