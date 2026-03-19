@@ -1,19 +1,23 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:8000';
+  process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
 
 type Task = {
   id: number;
   title: string;
   description: string | null;
-  status: 'todo' | 'doing' | 'done';
+  status: "TODO" | "DOING" | "DONE";
   user_id: number;
   created_at?: string;
   updated_at?: string;
+};
+
+type TasksResponse = {
+  tasks: Task[];
 };
 
 export default function TasksPage() {
@@ -30,31 +34,28 @@ export default function TasksPage() {
 
       try {
         const response = await fetch(`${API_BASE_URL}/tasks`, {
-          method: 'GET',
-          credentials: 'include',
+          method: "GET",
+          credentials: "include",
           headers: {
-            'Content-Type': 'application/json',
+            "Content-Type": "application/json",
           },
         });
 
         if (response.status === 401) {
-          router.push('/login');
+          router.push("/login");
           return;
         }
 
         if (!response.ok) {
           const errorData = await response.json().catch(() => null);
-          setError(errorData?.detail || 'タスク一覧の取得に失敗しました');
+          setError(errorData?.detail || "タスク一覧の取得に失敗しました");
           return;
         }
 
-        const data = await response.json();
-
-        // API の返却形式が配列そのものならそのまま使う
-        // もし { tasks: [...] } の形なら data.tasks に変更する
-        setTasks(Array.isArray(data) ? data : []);
+        const data: TasksResponse = await response.json();
+        setTasks(Array.isArray(data.tasks) ? data.tasks : []);
       } catch {
-        setError('サーバーとの通信に失敗しました');
+        setError("サーバーとの通信に失敗しました");
       } finally {
         setIsLoading(false);
       }
@@ -64,19 +65,19 @@ export default function TasksPage() {
   }, [router]);
 
   const handleMoveToNewTask = () => {
-    router.push('/tasks/new');
+    router.push("/tasks/new");
   };
 
   const handleLogout = async () => {
     try {
       await fetch(`${API_BASE_URL}/logout`, {
-        method: 'POST',
-        credentials: 'include',
+        method: "POST",
+        credentials: "include",
       });
     } catch {
       // 通信失敗でも画面上はログイン画面へ戻す
     } finally {
-      router.push('/login');
+      router.push("/login");
     }
   };
 
@@ -140,7 +141,7 @@ export default function TasksPage() {
                 </div>
 
                 <p className="text-sm text-zinc-600">
-                  {task.description || '説明はありません'}
+                  {task.description || "説明はありません"}
                 </p>
               </li>
             ))}
