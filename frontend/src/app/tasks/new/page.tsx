@@ -1,152 +1,140 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:8000';
+const API_BASE_URL = 'http://localhost:8000';
 
-type Task = {
-  id: number;
-  title: string;
-  description: string | null;
-  status: 'todo' | 'doing' | 'done';
-  user_id: number;
-  created_at?: string;
-  updated_at?: string;
-};
-
-export default function TasksPage() {
+export default function NewTaskPage() {
   const router = useRouter();
-
-  const [tasks, setTasks] = useState<Task[]>([]);
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
+  const [status, setStatus] = useState('todo');
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    const fetchTasks = async () => {
-      setError(null);
-      setIsLoading(true);
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+    setError(null);
 
-      try {
-        const response = await fetch(`${API_BASE_URL}/tasks`, {
-          method: 'GET',
-          credentials: 'include',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-        });
-
-        if (response.status === 401) {
-          router.push('/login');
-          return;
-        }
-
-        if (!response.ok) {
-          const errorData = await response.json().catch(() => null);
-          setError(errorData?.detail || 'タスク一覧の取得に失敗しました');
-          return;
-        }
-
-        const data = await response.json();
-
-        // API の返却形式が配列そのものならそのまま使う
-        // もし { tasks: [...] } の形なら data.tasks に変更する
-        setTasks(Array.isArray(data) ? data : []);
-      } catch {
-        setError('サーバーとの通信に失敗しました');
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    void fetchTasks();
-  }, [router]);
-
-  const handleMoveToNewTask = () => {
-    router.push('/tasks/new');
-  };
-
-  const handleLogout = async () => {
     try {
-      await fetch(`${API_BASE_URL}/logout`, {
+      const response = await fetch(`${API_BASE_URL}/tasks`, {
         method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
         credentials: 'include',
+        body: JSON.stringify({
+          title,
+          description,
+          status,
+        }),
       });
-    } catch {
-      // 通信失敗でも画面上はログイン画面へ戻す
+
+      if (!response.ok) {
+        throw new Error('保存に失敗しました。');
+      }
+
+      router.push('/tasks');
+      router.refresh();
+    } catch (err) {
+      setError('サーバーとの通信に失敗しました');
     } finally {
-      router.push('/login');
+      setIsLoading(false);
     }
   };
 
   return (
-    <main className="min-h-screen bg-zinc-50 p-6">
-      <div className="mx-auto max-w-4xl">
-        <div className="mb-6 flex items-center justify-between">
-          <h1 className="text-3xl font-bold text-zinc-900">タスク一覧</h1>
-
-          <div className="flex gap-3">
-            <button
-              type="button"
-              onClick={handleMoveToNewTask}
-              className="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
-            >
-              新規作成
-            </button>
-
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="rounded bg-zinc-700 px-4 py-2 text-white hover:bg-zinc-800"
-            >
-              ログアウト
-            </button>
-          </div>
+    <div className="min-h-screen bg-gray-900 text-gray-100 p-6">
+      <div className="max-w-2xl mx-auto">
+        <div className="mb-6">
+          {/* --- ここを /tasks に設定しました --- */}
+          <Link 
+            href="/tasks" 
+            className="inline-flex items-center text-sm font-medium text-blue-400 hover:text-blue-300 hover:underline transition-all"
+          >
+            ← タスク一覧へ戻る
+          </Link>
         </div>
 
-        {isLoading && (
-          <p className="rounded bg-white p-4 text-zinc-600 shadow">
-            読み込み中...
-          </p>
-        )}
-
-        {error && (
-          <div className="mb-4 rounded border border-red-300 bg-red-50 p-4 text-red-700">
-            {error}
+        <form onSubmit={handleSubmit} className="space-y-6 bg-gray-800 p-8 rounded-lg shadow-xl border border-gray-700">
+          
+          <div>
+            <label htmlFor="title" className="block text-sm font-medium mb-2">
+              タイトル <span className="text-red-500 text-xs">（必須）</span>
+            </label>
+            <input
+              type="text"
+              id="title"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className="w-full bg-gray-700 border border-gray-600 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 transition text-white"
+              placeholder="例：タスク一覧画面のバグ修正"
+              required
+            />
           </div>
-        )}
 
-        {!isLoading && !error && tasks.length === 0 && (
-          <p className="rounded bg-white p-4 text-zinc-600 shadow">
-            タスクがありません
-          </p>
-        )}
-
-        {!isLoading && !error && tasks.length > 0 && (
-          <ul className="space-y-4">
-            {tasks.map((task) => (
-              <li
-                key={task.id}
-                className="rounded-lg border border-zinc-200 bg-white p-4 shadow-sm"
+          <div className="mt-6">
+            <label htmlFor="status" className="block text-sm font-medium mb-2">ステータス</label>
+            <div className="relative">
+              <select
+                id="status"
+                value={status}
+                onChange={(e) => setStatus(e.target.value)}
+                className="w-full bg-gray-700 border border-gray-600 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 transition text-white appearance-none cursor-pointer"
               >
-                <div className="mb-2 flex items-center justify-between">
-                  <h2 className="text-lg font-semibold text-zinc-900">
-                    {task.title}
-                  </h2>
-                  <span className="rounded bg-zinc-100 px-2 py-1 text-sm text-zinc-700">
-                    {task.status}
-                  </span>
-                </div>
+                <option value="todo">未着手 (Todo)</option>
+                <option value="in_progress">進行中 (In Progress)</option>
+                <option value="done">完了 (Done)</option>
+              </select>
+              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-400">
+                <svg className="fill-current h-4 w-4" viewBox="0 0 20 20">
+                  <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
+                </svg>
+              </div>
+            </div>
+          </div>
 
-                <p className="text-sm text-zinc-600">
-                  {task.description || '説明はありません'}
-                </p>
-              </li>
-            ))}
-          </ul>
-        )}
+          <div className="mt-6">
+            <label htmlFor="description" className="block text-sm font-medium mb-2">説明</label>
+            <textarea
+              id="description"
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              rows={5}
+              className="w-full bg-gray-700 border border-gray-600 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 transition text-white placeholder-gray-400"
+              placeholder="タスクの具体的な内容や、完了条件などを記入してください"
+            />
+          </div>
+
+          <div className="min-h-[2.5rem] mt-4">
+            {error && (
+              <div className="bg-red-900/30 border border-red-500/50 text-red-400 px-4 py-2 rounded text-sm flex items-center animate-pulse">
+                <svg className="w-4 h-4 mr-2 inline" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                </svg>
+                <span>{error}</span>
+              </div>
+            )}
+          </div>
+
+          <div className="mt-10 pt-4 border-t border-gray-700">
+            <button
+              type="submit"
+              disabled={isLoading}
+              className={`w-full font-bold py-3 px-6 rounded-md transition duration-200 shadow-lg active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-blue-400
+                ${isLoading 
+                  ? 'bg-gray-600 cursor-not-allowed' 
+                  : 'bg-blue-600 hover:bg-blue-500 text-white'
+                }`}
+            >
+              {isLoading ? '保存中...' : 'タスクを保存する'}
+            </button>
+          </div>
+        </form>
       </div>
-    </main>
+    </div>
   );
 }
