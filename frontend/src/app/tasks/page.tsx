@@ -1,8 +1,19 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 export default function TaskListPage() {
+  const router = useRouter();
+
+  const handleLogout = () => {
+    // TODO: 実際のログアウト処理（Cookie破棄やセッションクリア）をここに実装する
+    console.log('Logging out...');
+    
+    // 仮の遷移先としてトップページ（またはログイン画面予定のURL）へ
+    router.push('/'); 
+  };
+  
   return (
     <div className="min-h-screen bg-gray-950 p-8 text-white">
       {/*  ヘッダーエリア（タイトルとログアウトボタンの配置） */}
@@ -12,7 +23,7 @@ export default function TaskListPage() {
         {/* ログアウトボタン */}
         <button 
           className="flex items-center gap-2 rounded-md border border-gray-700 bg-gray-800 px-3 py-1.5 text-sm font-medium text-gray-300 transition-colors hover:bg-gray-700 hover:text-white"
-          onClick={() => console.log('ログアウト処理を実行')}
+          onClick={handleLogout}
         >
           <svg 
             className="h-4 w-4" 
