@@ -36,14 +36,17 @@ export default function LoginPage() {
 
           {/* エラー表示 */}
           {error && (
-            <div className="p-3 bg-red-900/50 border border-red-500 text-red-200 text-sm rounded-lg animate-pulse">
-              {error}
-            </div>
-          )}
+            <div className="p-3 bg-red-900/20 border border-red-900/50 text-red-400 text-xs rounded-lg">
+              {/* TODO: ユーザー向けにはもっと優しい文言にするか、
+                バリデーションエラーとして各入力欄の下に出すか検討 
+              */}
+             <span className="font-bold mr-1">⚠️ Error:</span> {error}
+             </div>
+            )}
 
           {/* ボタンエリア */}
           <div className="space-y-2">
-            <p className="text-red-500 text-sm text-center">※エラーメッセージがここに表示されます</p>
+            {/* <p className="text-red-500 text-sm text-center">※エラーメッセージがここに表示されます</p> */}
             <button 
               type="submit" 
               className="w-full rounded bg-blue-600 py-3 font-bold hover:bg-blue-500 transition-all active:scale-95 shadow-lg"
