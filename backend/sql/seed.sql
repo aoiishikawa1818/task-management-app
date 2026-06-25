@@ -3,7 +3,7 @@ VALUES
 (
   'test user',
   'test@example.com',
-  'password',
+  '$argon2id$v=19$m=65536,t=3,p=4$U7X/ps3lu9ouC3Cgxc4n8A$DIdsnFjUYA5HSnapgHUzP2Z0WbnDhHSTUMzBvk1XcAQ',
   'admin',
   NOW(),
   NOW()

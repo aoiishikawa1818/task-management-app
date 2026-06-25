@@ -3,7 +3,7 @@ FROM python:3.11-slim
 WORKDIR /app
 
 RUN pip install --no-cache-dir --upgrade pip \
-    && pip install --no-cache-dir fastapi uvicorn sqlmodel psycopg2-binary itsdangerous email-validator python-dotenv
+    && pip install --no-cache-dir fastapi uvicorn sqlmodel psycopg2-binary itsdangerous email-validator python-dotenv 'pwdlib[argon2]'
 
 COPY ./src ./src
 
