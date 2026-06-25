@@ -1,8 +1,16 @@
+from pwdlib import PasswordHash
+
 from src.repositories.user_repository import find_user_by_email, find_user_by_id
+
+password_hasher = PasswordHash.recommended()
 
 
 def verify_password(password: str, password_hash: str) -> bool:
-    return password_hash == password
+    """入力されたパスワードと保存済みハッシュを照合する。"""
+    try:
+        return password_hasher.verify(password, password_hash)
+    except (ValueError, TypeError):
+        return False
 
 
 def login_user(email: str, password: str) -> dict | None:
