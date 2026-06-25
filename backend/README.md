@@ -45,5 +45,5 @@ SELECT * FROM tasks;
 - email: test@example.com
 - password: password
 
-※ パスワードは後ほどハッシュ化対応予定です。
+※ パスワードは Argon2 でハッシュ化して保存しています。
 ※ 上記ユーザーは `backend/sql/seed.sql` により登録されます。

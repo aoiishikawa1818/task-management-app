@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# フロントエンド
 
-## Getting Started
+タスク管理アプリのフロントエンドです。
 
-First, run the development server:
+Next.js と TypeScript を使用し、バックエンドAPIと連携してログインおよびタスク管理機能を提供します。
+
+## 使用技術
+
+- Next.js
+- React
+- TypeScript
+- Fetch API
+
+## 主な機能
+
+- ログイン
+- ログアウト
+- ログインユーザー情報の取得
+- タスク一覧の表示
+- タスクの作成
+- タスクの更新
+- タスクの削除
+- タスクステータスの変更
+
+## 起動方法
+
+プロジェクトルートで以下を実行します。
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+docker compose up -d
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+起動後、以下のURLにアクセスします。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 認証方式
 
-## Learn More
+ログイン後の認証状態は、Cookieを利用したセッション方式で管理しています。
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+フロントエンドからバックエンドAPIへリクエストを送信し、ログイン状態の確認やタスク操作を行います。
